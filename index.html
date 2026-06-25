@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyFlow — Student Study Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-icon"><i class="ti ti-books" style="color:white;font-size:20px"></i></div>
+      <span>Study<em>Flow</em></span>
+    </div>
+    <h1>Welcome back 👋</h1>
+    <p>Sign in to your study tracker and pick up where you left off.</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="student@university.edu" value="student@uni.edu">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" value="password">
+      <div class="err-msg" id="login-err"><i class="ti ti-alert-circle"></i> Incorrect email or password.</div>
+    </div>
+    <button class="btn-primary" onclick="doLogin()">Sign in to StudyFlow</button>
+    <div class="login-footer">Don't have an account? <a href="#">Create one free</a></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="ti ti-books" style="color:white;font-size:16px"></i></div>
+      <span>Study<em>Flow</em></span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Dashboards</div>
+      <button class="nav-btn active" onclick="goto('home')" id="nav-home">
+        <i class="ti ti-layout-dashboard nav-icon"></i> Overview
+      </button>
+      <button class="nav-btn" onclick="goto('tasks')" id="nav-tasks">
+        <i class="ti ti-checkbox nav-icon"></i> Tasks
+        <span class="nav-badge" id="task-badge">0</span>
+      </button>
+      <button class="nav-btn" onclick="goto('goals')" id="nav-goals">
+        <i class="ti ti-target nav-icon"></i> Goals
+      </button>
+      <button class="nav-btn" onclick="goto('places')" id="nav-places">
+        <i class="ti ti-map-pin nav-icon"></i> Places
+      </button>
+      <button class="nav-btn" onclick="goto('playlist')" id="nav-playlist">
+        <i class="ti ti-music nav-icon"></i> Playlist
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Schedule</div>
+      <button class="nav-btn" onclick="goto('calendar')" id="nav-calendar">
+        <i class="ti ti-calendar nav-icon"></i> Academic Calendar
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="user-avatar">S</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name-display">Student</div>
+        <div class="user-role">Undergraduate</div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()" title="Sign out">
+        <i class="ti ti-logout"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <h2 id="page-title">Overview</h2>
+      <span class="topbar-date" id="topbar-date"></span>
+    </div>
+
+    <div class="content-area">
+
+      <!-- ── HOME DASHBOARD ── -->
+      <div class="page active" id="page-home">
+        <div class="dash-grid">
+          <div class="dash-card c-purple" onclick="goto('tasks')">
+            <div class="dash-card-icon"><i class="ti ti-checkbox"></i></div>
+            <h3>Tasks</h3>
+            <p>Active to-dos</p>
+            <div class="count" id="home-task-count">0</div>
+          </div>
+          <div class="dash-card c-green" onclick="goto('goals')">
+            <div class="dash-card-icon"><i class="ti ti-target"></i></div>
+            <h3>Goals</h3>
+            <p>In progress</p>
+            <div class="count" id="home-goal-count">0</div>
+          </div>
+          <div class="dash-card c-blue" onclick="goto('places')">
+            <div class="dash-card-icon"><i class="ti ti-map-pin"></i></div>
+            <h3>Places</h3>
+            <p>Nearby spots</p>
+            <div class="count">8</div>
+          </div>
+          <div class="dash-card c-amber" onclick="goto('playlist')">
+            <div class="dash-card-icon"><i class="ti ti-music"></i></div>
+            <h3>Playlist</h3>
+            <p>Focus tracks</p>
+            <div class="count">12</div>
+          </div>
+        </div>
+
+        <div class="dash-row">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>📋 Upcoming Tasks</h3>
+              <a onclick="goto('tasks')">View all →</a>
+            </div>
+            <div id="home-tasks-preview">
+              <div class="empty-state" style="padding: 20px 0;">
+                <i class="ti ti-checkbox" style="font-size:32px; display:block; margin-bottom:8px; opacity:0.3;"></i>
+                <p style="font-size:13px;">No tasks yet — add some!</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>🔥 Study Streak</h3>
+            </div>
+            <div class="streak-display">
+              <div class="streak-num">7</div>
+              <div class="streak-label">days in a row</div>
+              <div class="streak-dots">
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot done"></div>
+                <div class="streak-dot"></div>
+                <div class="streak-dot"></div>
+                <div class="streak-dot"></div>
+              </div>
+              <p style="font-size:12px; color:var(--text2); margin-top:12px;">Keep it up! 3 more days to your best streak.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-row" style="margin-top:16px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>🎯 Goal Progress</h3>
+              <a onclick="goto('goals')">View all →</a>
+            </div>
+            <div id="home-goals-preview">
+              <div class="empty-state" style="padding: 20px 0;">
+                <i class="ti ti-target" style="font-size:32px; display:block; margin-bottom:8px; opacity:0.3;"></i>
+                <p style="font-size:13px;">No goals yet — set one!</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3>📅 Today's Schedule</h3>
+              <a onclick="goto('calendar')">Open calendar →</a>
+            </div>
+            <div id="home-today-schedule">
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div class="reminder-item" style="background:rgba(248,113,113,0.08); border-color:rgba(248,113,113,0.2);">
+                  <div class="reminder-dot" style="background:var(--red);"></div>
+                  <div><div class="reminder-text" style="font-weight:600; color:#fca5a5;">Data Structures Exam</div><div class="reminder-date">Tomorrow, 10:00 AM — Hall B</div></div>
+                </div>
+                <div class="reminder-item" style="background:rgba(251,191,36,0.08); border-color:rgba(251,191,36,0.2);">
+                  <div class="reminder-dot" style="background:var(--amber);"></div>
+                  <div><div class="reminder-text" style="font-weight:600; color:#fde68a;">OS Assignment due</div><div class="reminder-date">In 3 days</div></div>
+                </div>
+                <div class="reminder-item" style="background:rgba(108,99,255,0.08); border-color:rgba(108,99,255,0.2);">
+                  <div class="reminder-dot" style="background:var(--accent);"></div>
+                  <div><div class="reminder-text" style="font-weight:600; color:var(--accent2);">Group project meeting</div><div class="reminder-date">Today, 4:00 PM</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TASKS PAGE ── -->
+      <div class="page" id="page-tasks">
+        <div class="add-bar">
+          <i class="ti ti-plus" style="color:var(--text3); font-size:18px;"></i>
+          <input type="text" id="task-input" placeholder="Add a new task…" onkeydown="if(event.key==='Enter') addTask()">
+          <select id="task-priority">
+            <option value="high">🔴 High</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+          <input type="date" id="task-due" style="background:var(--bg3); border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text); font-size:13px; padding:7px 10px; font-family:'Inter',sans-serif; cursor:pointer;">
+          <button class="btn-add" onclick="addTask()"><i class="ti ti-plus"></i> Add Task</button>
+        </div>
+        <div class="task-filters">
+          <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+          <button class="filter-btn" onclick="filterTasks('pending', this)">Pending</button>
+          <button class="filter-btn" onclick="filterTasks('done', this)">Completed</button>
+          <button class="filter-btn" onclick="filterTasks('high', this)">High Priority</button>
+        </div>
+        <div class="task-list" id="task-list"></div>
+      </div>
+
+      <!-- ── GOALS PAGE ── -->
+      <div class="page" id="page-goals">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:20px;">
+          <button class="btn-add" onclick="openGoalModal()"><i class="ti ti-plus"></i> Add Goal</button>
+        </div>
+        <div id="goals-list"></div>
+      </div>
+
+      <!-- ── PLACES PAGE ── -->
+      <div class="page" id="page-places">
+        <div class="places-tabs">
+          <button class="tab-btn active" onclick="showPlacesTab('cafes', this)"><i class="ti ti-coffee"></i> Study Cafes</button>
+          <button class="tab-btn" onclick="showPlacesTab('libraries', this)"><i class="ti ti-building-library"></i> Libraries</button>
+        </div>
+        <div id="places-content"></div>
+      </div>
+
+      <!-- ── PLAYLIST PAGE ── -->
+      <div class="page" id="page-playlist">
+        <div class="playlist-tabs">
+          <button class="tab-btn active" onclick="showPlaylistTab('music', this)"><i class="ti ti-music"></i> Music</button>
+          <button class="tab-btn" onclick="showPlaylistTab('videos', this)"><i class="ti ti-player-play"></i> Study Videos</button>
+        </div>
+        <div id="playlist-content"></div>
+      </div>
+
+      <!-- ── CALENDAR PAGE ── -->
+      <div class="page" id="page-calendar">
+        <div style="display:grid; grid-template-columns: 1fr 300px; gap:20px;">
+          <div>
+            <div class="cal-nav">
+              <button class="cal-btn" onclick="changeMonth(-1)"><i class="ti ti-chevron-left"></i></button>
+              <h2 id="cal-title"></h2>
+              <button class="cal-btn" onclick="changeMonth(1)"><i class="ti ti-chevron-right"></i></button>
+            </div>
+            <div class="cal-grid-wrap">
+              <div class="cal-weekdays">
+                <div class="cal-weekday">Sun</div>
+                <div class="cal-weekday">Mon</div>
+                <div class="cal-weekday">Tue</div>
+                <div class="cal-weekday">Wed</div>
+                <div class="cal-weekday">Thu</div>
+                <div class="cal-weekday">Fri</div>
+                <div class="cal-weekday">Sat</div>
+              </div>
+              <div class="cal-days" id="cal-days"></div>
+            </div>
+          </div>
+          <div>
+            <div class="reminder-panel">
+              <div class="reminder-head">
+                <h3>📌 Reminders</h3>
+                <button class="btn-add" style="padding:7px 12px; font-size:12px;" onclick="openReminderModal()"><i class="ti ti-plus"></i> Add</button>
+              </div>
+              <div id="reminders-list"></div>
+            </div>
+            <div style="margin-top:20px;">
+              <div class="section-title">Legend</div>
+              <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(248,113,113,0.3);display:inline-block;"></span>Exam</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(251,191,36,0.3);display:inline-block;"></span>Assignment</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:rgba(108,99,255,0.3);display:inline-block;"></span>Reminder</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end content-area -->
+  </div><!-- end main -->
+</div><!-- end app -->
+
+<!-- ── GOAL MODAL ── -->
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal">
+    <h3>Set a New Goal</h3>
+    <p>Define what you want to achieve and track your progress.</p>
+    <div class="form-group">
+      <label>Goal Title</label>
+      <input type="text" id="goal-title-input" placeholder="e.g. Complete DSA revision">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <input type="text" id="goal-desc-input" placeholder="e.g. Cover all chapters from CLRS">
+    </div>
+    <div class="form-group">
+      <label>Target Date</label>
+      <input type="date" id="goal-date-input">
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="goal-cat-input" style="width:100%; background:var(--bg3); border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text); font-size:14px; padding:10px 12px; font-family:'Inter',sans-serif;">
+        <option value="academic">📚 Academic</option>
+        <option value="project">💻 Project</option>
+        <option value="personal">🌱 Personal</option>
+        <option value="fitness">🏃 Fitness</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeGoalModal()">Cancel</button>
+      <button class="btn-submit" onclick="addGoal()">Create Goal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── REMINDER MODAL ── -->
+<div class="modal-overlay" id="reminder-modal">
+  <div class="modal">
+    <h3>Add Reminder</h3>
+    <p>Schedule an academic event or personal reminder.</p>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" id="rem-title-input" placeholder="e.g. Submit project report">
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" id="rem-date-input">
+    </div>
+    <div class="form-group">
+      <label>Type</label>
+      <select id="rem-type-input" style="width:100%; background:var(--bg3); border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text); font-size:14px; padding:10px 12px; font-family:'Inter',sans-serif;">
+        <option value="exam">📝 Exam</option>
+        <option value="assignment">📌 Assignment</option>
+        <option value="reminder">🔔 Reminder</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeReminderModal()">Cancel</button>
+      <button class="btn-submit" onclick="addReminder()">Add Reminder</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check"></i> <span id="toast-msg"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
